@@ -1,0 +1,36 @@
+# LEARNING NOTE: removes Claude attribution lines (Co-Authored-By Claude, Claude-Session, "Generated with Claude")
+# from the commit messages of a PR branch before it is merged.
+# Why: Board rule 8 and the Board's choice on 2026-11-13 ("Rewrite branch commits").
+# Safety limits: only branches named claude/*, only in this repo (not forks), only commits
+# between the PR base and head, never main, and the push uses --force-with-lease so it
+# refuses if someone pushed in the meantime. Merged history is never touched.
+# Limit: it cannot remove a line GitHub itself adds to a squash-merge commit; merge with
+# "Rebase" or "Merge commit" to avoid that.
+name: strip-claude-commit-lines
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+jobs:
+  strip:
+    if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Rewrite commit messages on the PR branch
+        env:
+          BASE: origin/${{ github.base_ref }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -eu
+          if ! git log --format=%B "$BASE"..HEAD | grep -qiE '^(co-authored-by:.*(claude|anthropic)|claude-session:|.*generated (with|by) .*claude)'; then
+            echo "no Claude lines in branch commits"; exit 0
+          fi
+          git config user.name "Ufok"
+          git config user.email "noreply@users.noreply.github.com"
+          FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter ./scripts/strip-claude-commit-lines.sh "$BASE"..HEAD
+          git push --force-with-lease="$BRANCH" origin "HEAD:refs/heads/$BRANCH"
