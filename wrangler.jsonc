@@ -1,0 +1,7 @@
+{
+  // LEARNING NOTE: tells Cloudflare how to run the study hub as a Worker that serves the site's files.
+  "name": "celpip-study-hub",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "node scripts/build-assets.mjs" }
+}
