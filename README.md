@@ -2,7 +2,7 @@
 
 An unofficial study tool for the CELPIP test: practice for all four skills, a full timed exam, lessons, word cards, grammar drills and a study plan. It is not affiliated with or endorsed by the organisation that runs the CELPIP test.
 
-**Open it:** https://celpip-study-hub.essienkennedy503.workers.dev (moved from GitHub Pages, 2026-12-05; the old address https://oldtalez.github.io/celpip-study-hub/ stays up until the Board confirms the new one matches)
+**Open it:** https://celpip-study-hub.oldtalez.workers.dev (moved from GitHub Pages, 2026-12-05; the old address https://oldtalez.github.io/celpip-study-hub/ stays up until the Board confirms the new one matches)
 
 - Runs in the browser with no account. Your history and settings stay in that browser (export a backup from Settings).
 - Works offline after the first visit, and can be added to a phone's home screen.
