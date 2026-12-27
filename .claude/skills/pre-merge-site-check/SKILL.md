@@ -13,7 +13,7 @@ Run this right before a site PR is merged or staged is promoted to production. I
 3. Smoke check on staged: main pages load, sign-in works, main task completes, no console errors, phone and desktop widths.
 4. Links and assets: no broken links, images or 404s.
 5. Data safety: if there's a migration, a D1 export/backup exists first; rollback steps are written down.
-6. Repo hygiene: commits end `Agent: <Name>`, no Claude footer or co-author lines, LEARNING-GUIDE.md updated if code changed, code comments follow the learner rule.
+6. Repo hygiene: commits end with a sentence on what each agent did, no Claude footer or co-author lines, LEARNING-GUIDE.md updated if code changed, code comments follow the learner rule.
 
 ## Report
 Each check as pass / fail / not tested (with reason), FACT/DECISION tags, a runnable BAR, and Where to find it (vault path + localhost:27183 link). Merge only on the Board's go.
