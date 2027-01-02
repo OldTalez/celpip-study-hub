@@ -23,6 +23,7 @@
    (f) A different staff agent runs the BAR before anything is called done. The lead does git, credits each commit to the staff who made it (rule 8), and records who did what in the report.
    (g) Stop and ask the Board if usage passes 1.5 times the estimate or reaches 10 percent of the week, whichever comes first. Agents cannot see the usage page, so ask the Board for a reading when in doubt.
 12. **One goal, one thread (Board, 2026-11-07 and 2026-12-27: "yes to all").** Resolve the thread when its goal is done, because usage grows with thread length. Write a handover and move to a fresh thread at a stage change (plan to build, build to review), at about 150 messages, or at a second review round, whichever comes first. The one check in rule 11(f) stays in the build thread. Load only the repos the job needs.
+13. **Name branches after the work (Board, 2027-01-02: "editing the branch name to do what the work says for all the repos rather than random words").** A branch is named `<who>/<what-it-does>`, for example `claude/favour-visit-countdown-strip` or `ufok/branch-sort-report`, never `project-thread-xxxxxx` or a random word pair. Rename before the first push where the system gave a random name. Do not rename a branch that already has an open pull request or a test copy: renaming closes the pull request. The PR site and the visit guide already follow this (Board, 2027-01-01).
 <!-- cloud-rules:end -->
 
 <!-- house-voice:start -->
